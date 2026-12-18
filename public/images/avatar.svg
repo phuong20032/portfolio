@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#262626"/>
+      <stop offset="1" stop-color="#141414"/>
+    </linearGradient>
+    <linearGradient id="head" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e2e2e"/>
+      <stop offset="1" stop-color="#1c1c1c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- shoulders / bust -->
+  <path d="M300 470 C180 470 90 540 78 640 C70 710 80 800 80 800 L520 800 C520 800 530 710 522 640 C510 540 420 470 300 470 Z" fill="url(#body)"/>
+  <!-- rim light on shoulder -->
+  <path d="M522 640 C530 710 520 800 520 800" fill="none" stroke="#FF5C00" stroke-opacity="0.85" stroke-width="4"/>
+
+  <!-- neck -->
+  <path d="M268 430 L268 520 C268 545 332 545 332 520 L332 430 Z" fill="#1f1f1f"/>
+
+  <!-- head -->
+  <ellipse cx="300" cy="330" rx="105" ry="125" fill="url(#head)"/>
+  <!-- hair cap -->
+  <path d="M195 330 C195 245 245 205 300 205 C355 205 405 245 405 330 C405 290 380 255 340 245 C360 275 365 300 362 322 C350 268 325 250 300 250 C268 250 240 275 228 322 C225 300 232 272 252 250 C218 268 195 300 195 330 Z" fill="#0f0f0f"/>
+
+  <!-- accent earring dot -->
+  <circle cx="196" cy="360" r="7" fill="#FF5C00"/>
+</svg>
