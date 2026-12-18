@@ -6,6 +6,8 @@ import { GithubIcon } from "@/components/ui/SocialIcons";
 import { projects, getProject } from "@/data/projects";
 import { TechTag } from "@/components/ui/TechTag";
 import { Reveal } from "@/components/ui/Reveal";
+import { ArchitectureDiagram } from "@/components/ui/ArchitectureDiagram";
+import { ProjectCover } from "@/components/ui/ProjectCover";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -39,6 +41,7 @@ export default async function ProjectPage({
   if (!project) notFound();
 
   const accent = project.accent ?? "#FF5C00";
+  const index = projects.indexOf(project) + 1;
 
   return (
     <article className="mx-auto max-w-6xl px-6 pb-24 pt-12 md:pt-16">
@@ -100,6 +103,16 @@ export default async function ProjectPage({
         </Reveal>
       </header>
 
+      <Reveal delay={0.1} className="mt-12">
+        <ProjectCover
+          image={project.image}
+          name={project.name}
+          category={project.category}
+          index={index}
+          accent={accent}
+        />
+      </Reveal>
+
       <div className="mt-16 grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-8 lg:col-start-1">
           <CaseSection number="01" title="Overview">
@@ -134,25 +147,7 @@ export default async function ProjectPage({
 
           <CaseSection number="05" title="System architecture">
             <p className="text-base leading-relaxed text-muted">{project.architecture.summary}</p>
-            <div className="mt-8 space-y-6">
-              {project.architecture.layers.map((layer) => (
-                <div key={layer.name} className="border border-line">
-                  <div
-                    className="border-b border-line px-5 py-3 font-mono text-xs uppercase tracking-[0.2em] text-paper"
-                    style={{ backgroundColor: accent }}
-                  >
-                    {layer.name}
-                  </div>
-                  <ul className="divide-y divide-line">
-                    {layer.items.map((item) => (
-                      <li key={item} className="px-5 py-3 font-mono text-sm text-muted">
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+            <ArchitectureDiagram layers={project.architecture.layers} accent={accent} />
           </CaseSection>
 
           <CaseSection number="06" title="Technical challenges">
