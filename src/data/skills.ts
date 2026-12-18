@@ -3,26 +3,26 @@ import type { SkillCategory } from "@/types";
 export const skillCategories: SkillCategory[] = [
   {
     title: "Languages",
-    skills: ["TypeScript", "JavaScript", "Python", "Go", "Rust", "SQL"],
-  },
-  {
-    title: "Frontend",
-    skills: ["React", "Next.js", "Tailwind CSS", "Framer Motion", "React Native", "HTML/CSS"],
+    skills: ["Java", "Python", "JavaScript", "TypeScript", "SQL"],
   },
   {
     title: "Backend",
-    skills: ["Node.js", "NestJS", "FastAPI", "REST APIs", "GraphQL", "WebSockets"],
+    skills: ["Spring Boot", "FastAPI", "Node.js", "REST APIs", "JSP/Servlet", "GraphQL"],
+  },
+  {
+    title: "Frontend",
+    skills: ["Next.js", "React", "Ant Design", "Tailwind CSS", "JSP/JSTL", "HTML/CSS"],
   },
   {
     title: "Data & Storage",
-    skills: ["PostgreSQL", "Redis", "MongoDB", "Prisma", "Drizzle", "Kafka"],
+    skills: ["MySQL", "SQL Server", "DynamoDB", "Redis", "PostgreSQL"],
   },
   {
     title: "Cloud & DevOps",
-    skills: ["Docker", "Kubernetes", "AWS", "GCP", "CI/CD", "Terraform", "Nginx"],
+    skills: ["AWS", "Lambda", "ECS/Fargate", "SQS", "Docker", "CI/CD", "GitHub Actions"],
   },
   {
     title: "Engineering Practices",
-    skills: ["System Design", "TDD", "Code Review", "Observability", "Agile", "Technical Writing"],
+    skills: ["System Design", "Web Scraping", "Playwright", "Code Review", "Agile", "Git Flow"],
   },
 ];

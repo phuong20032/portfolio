@@ -2,12 +2,12 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/ui/Reveal";
 import { SkillTile } from "@/components/ui/SkillTile";
 import { TechIcon } from "@/components/ui/TechIcon";
-import { getTechIcon } from "@/lib/tech-icons";
+import { hasTechIcon } from "@/lib/tech-icons";
 import { skillCategories } from "@/data/skills";
 
 const withIcons = skillCategories
   .flatMap((c) => c.skills)
-  .filter((s) => getTechIcon(s));
+  .filter((s) => hasTechIcon(s));
 
 export function SkillsMarquee() {
   const row = [...withIcons, ...withIcons];
@@ -45,7 +45,7 @@ export function SkillsMarquee() {
             </h3>
             <div className="mt-4 flex flex-wrap gap-x-6 gap-y-4">
               {cat.skills.map((s) =>
-                getTechIcon(s) ? (
+                hasTechIcon(s) ? (
                   <span key={s} className="flex items-center gap-2 text-sm text-paper/70">
                     <TechIcon name={s} className="size-4" />
                     {s}

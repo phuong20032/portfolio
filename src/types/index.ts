@@ -5,6 +5,7 @@ export interface Project {
   category: string;
   year: string;
   stack: string[];
+  image?: string;
   github?: string;
   live?: string;
   featured: boolean;
@@ -32,6 +33,7 @@ export interface SkillCategory {
 export interface ExperienceItem {
   role: string;
   org: string;
+  logo?: string;
   period: string;
   location?: string;
   summary: string;
