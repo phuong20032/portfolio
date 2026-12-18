@@ -14,8 +14,8 @@ export default function Home() {
       <AboutTeaser />
       <Principles />
       <SkillsMarquee />
-      <ExperienceTeaser />
       <EducationSection />
+      <ExperienceTeaser />
       <ProjectList projects={projects} showAll index="06" />
     </>
   );

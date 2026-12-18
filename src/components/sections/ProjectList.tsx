@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -39,59 +40,76 @@ export function ProjectList({
         </div>
       </Reveal>
 
-      <div className="mt-16 grid gap-10 md:grid-cols-2 md:gap-x-8 md:gap-y-16">
+      {/* Editorial list — image left, content right, hairline dividers */}
+      <div className="mt-16 border-t border-ink/10">
         {list.map((project, i) => (
-          <Reveal key={project.slug} delay={(i % 2) * 0.08}>
-            <Link href={`/projects/${project.slug}`} className="group block">
-              {/* Visual block — abstract stand-in until real screenshots exist */}
-              <div
-                className="relative flex aspect-[16/10] items-end overflow-hidden border border-line transition-colors duration-500 group-hover:border-ink/30"
-                style={{
-                  background: `linear-gradient(135deg, color-mix(in srgb, ${project.accent ?? "#FF5C00"} 14%, #FAFAF7), #FAFAF7 70%)`,
-                }}
-              >
-                <div
-                  className="bg-grid absolute inset-0 opacity-60"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(to right, rgb(20 20 20 / 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgb(20 20 20 / 0.06) 1px, transparent 1px)",
-                    backgroundSize: "48px 48px",
-                  }}
-                />
-                <span
-                  className="absolute right-6 top-6 font-mono text-xs uppercase tracking-[0.2em] text-ink/50"
-                  style={{ color: "rgb(20 20 20 / 0.5)" }}
-                >
-                  {project.category}
-                </span>
-                <span
-                  className="absolute left-6 top-6 font-display text-6xl font-bold md:text-7xl"
-                  style={{ color: "rgb(20 20 20 / 0.08)" }}
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span
-                  className="absolute bottom-6 right-6 flex size-11 items-center justify-center rounded-full bg-ink text-paper transition-transform duration-500 group-hover:rotate-45"
-                >
-                  <ArrowUpRight className="size-5" />
-                </span>
+          <Reveal key={project.slug} delay={i * 0.06}>
+            <Link
+              href={`/projects/${project.slug}`}
+              className="group grid gap-6 border-b border-ink/10 py-10 md:grid-cols-12 md:gap-10 md:py-14"
+            >
+              {/* Cover */}
+              <div className="relative aspect-[4/3] overflow-hidden rounded bg-pastel md:col-span-5">
+                {project.image ? (
+                  <Image
+                    src={project.image}
+                    alt={`${project.name} — project screenshot`}
+                    fill
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    sizes="(min-width: 768px) 40vw, 100vw"
+                  />
+                ) : (
+                  <div
+                    className="absolute inset-0 flex items-end"
+                    style={{
+                      background: `linear-gradient(135deg, color-mix(in srgb, ${project.accent ?? "#FF5C00"} 16%, #FAFAF7), #FAFAF7 75%)`,
+                    }}
+                  >
+                    <div
+                      className="absolute inset-0 opacity-60"
+                      style={{
+                        backgroundImage:
+                          "linear-gradient(to right, rgb(20 20 20 / 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgb(20 20 20 / 0.05) 1px, transparent 1px)",
+                        backgroundSize: "48px 48px",
+                      }}
+                    />
+                    <span className="absolute right-5 top-5 font-mono text-[10px] uppercase tracking-[0.2em] text-ink/50">
+                      {project.category}
+                    </span>
+                    <span className="absolute left-5 top-4 select-none font-display text-5xl font-bold text-ink/[0.07] md:text-6xl">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                )}
+                {project.image && (
+                  <span className="absolute left-5 top-5 z-10 rounded bg-paper/85 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink/70 backdrop-blur-sm">
+                    {project.category}
+                  </span>
+                )}
               </div>
 
-              <div className="mt-6 flex items-start justify-between gap-4">
-                <div>
-                  <h3 className="font-display text-2xl font-bold tracking-tight transition-colors group-hover:text-accent md:text-3xl">
+              {/* Content */}
+              <div className="flex flex-col justify-center md:col-span-7">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="font-display text-2xl font-bold tracking-tight transition-colors group-hover:text-accent md:text-4xl">
                     {project.name}
                   </h3>
-                  <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
-                    {project.tagline}
-                  </p>
+                  <span className="shrink-0 font-mono text-xs text-muted">
+                    {project.year}
+                  </span>
                 </div>
-              </div>
-              <div className="mt-4 flex flex-wrap items-center gap-2">
-                {project.stack.slice(0, 4).map((s) => (
-                  <TechTag key={s} name={s} />
-                ))}
-                <span className="ml-auto font-mono text-xs text-muted">{project.year}</span>
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted md:text-base">
+                  {project.tagline}
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-2">
+                  {project.stack.slice(0, 5).map((s) => (
+                    <TechTag key={s} name={s} />
+                  ))}
+                </div>
+                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+                  Case study
+                  <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </span>
               </div>
             </Link>
           </Reveal>

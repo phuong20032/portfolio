@@ -57,7 +57,7 @@ export function AboutTeaser() {
           </Reveal>
 
           <Reveal delay={0.25}>
-            <dl className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-3">
+            <dl className="mt-12 grid gap-px overflow-hidden rounded border border-line bg-line sm:grid-cols-3">
               {stats.map((s) => (
                 <div key={s.label} className="bg-paper p-6">
                   <dd className="font-display text-3xl font-bold text-ink">{s.value}</dd>

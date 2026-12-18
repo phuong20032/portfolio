@@ -34,6 +34,11 @@ import {
   siMysql,
   siSpringboot,
   siAntdesign,
+  siSqlite,
+  siPostman,
+  siGithub,
+  siJira,
+  siExcalidraw,
 } from "simple-icons";
 import type { SimpleIcon } from "simple-icons";
 
@@ -73,27 +78,42 @@ const byName: Record<string, SimpleIcon> = {
   MySQL: siMysql,
   "Spring Boot": siSpringboot,
   "Ant Design": siAntdesign,
+  SQL: siSqlite,
+  "REST APIs": siPostman,
+  "GitHub Actions": siGithubactions,
+  "System Design": siExcalidraw,
+  "Code Review": siGithub,
+  Agile: siJira,
+  "Git Flow": siGit,
 };
 
 export function getTechIcon(name: string): SimpleIcon | null {
   return byName[name] ?? null;
 }
 
-/** Brand icons not available in simple-icons, served as local SVG files. */
-export const customIcons: Record<string, string> = {
-  Java: "/icons/java.svg",
-  AWS: "/icons/aws.svg",
-  DynamoDB: "/icons/dynamodb.svg",
-  Playwright: "/icons/playwright.svg",
+/** Brand icons not in simple-icons, served as local SVG files with brand color. */
+export const customIcons: Record<string, { src: string; color: string }> = {
+  Java: { src: "/icons/java.svg", color: "#F89820" },
+  AWS: { src: "/icons/aws.svg", color: "#FF9900" },
+  DynamoDB: { src: "/icons/dynamodb.svg", color: "#4053D6" },
+  Playwright: { src: "/icons/playwright.svg", color: "#2EAD33" },
+  "Web Scraping": { src: "/icons/playwright.svg", color: "#2EAD33" },
+  Spring: { src: "/icons/spring.svg", color: "#6DB33F" },
+  "JSP/Servlet": { src: "/icons/tomcat.svg", color: "#F8B500" },
+  "JSP/JSTL": { src: "/icons/tomcat.svg", color: "#F8B500" },
+  "SQL Server": { src: "/icons/mssql.svg", color: "#CC2927" },
+  Lambda: { src: "/icons/AWSLambda.svg", color: "#ED7100" },
+  "ECS/Fargate": { src: "/icons/AWSFargate.svg", color: "#ED7100" },
+  SQS: { src: "/icons/AmazonSimpleQueueService.svg", color: "#E7157B" },
 };
 
 export type TechIconAsset =
   | { kind: "si"; icon: SimpleIcon }
-  | { kind: "img"; src: string };
+  | { kind: "img"; src: string; color: string };
 
 export function getTechIconAsset(name: string): TechIconAsset | null {
   const custom = customIcons[name];
-  if (custom) return { kind: "img", src: custom };
+  if (custom) return { kind: "img", src: custom.src, color: custom.color };
   const icon = getTechIcon(name);
   return icon ? { kind: "si", icon } : null;
 }
@@ -112,9 +132,10 @@ const iconEntries = Object.entries(byName).map(([name, icon]) => ({
   pattern: boundary(name),
 }));
 
-const customEntries = Object.keys(customIcons).map((name) => ({
+const customEntries = Object.entries(customIcons).map(([name, c]) => ({
   name,
-  src: customIcons[name],
+  src: c.src,
+  color: c.color,
   pattern: boundary(name),
 }));
 
@@ -129,8 +150,8 @@ export function getTechIconAssetFuzzy(label: string): TechIconAsset | null {
   for (const { name, icon, pattern } of iconEntries) {
     if (name.length >= 2 && pattern.test(lower)) return { kind: "si", icon };
   }
-  for (const { name, src, pattern } of customEntries) {
-    if (pattern.test(lower)) return { kind: "img", src };
+  for (const { name, src, color, pattern } of customEntries) {
+    if (pattern.test(lower)) return { kind: "img", src, color };
   }
   return null;
 }

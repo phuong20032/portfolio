@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/SocialIcons";
 import { Portrait } from "@/components/ui/Portrait";
+import { RubikCube } from "@/components/fx/RubikCube";
 import { site } from "@/data/site";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -13,6 +14,9 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute -right-48 top-1/4 size-[560px] rounded-full bg-accent/10 blur-3xl"
       />
+
+      {/* Rubik's cube — spins on hover, tilts with scroll */}
+      <RubikCube />
 
       {/* Cut-out portrait — absolute, no frame, extends to bottom/right edges */}
       <Portrait className="absolute bottom-0 right-0 z-[1] hidden h-[94%] w-auto max-w-[36vw] object-contain object-bottom xl:right-8 xl:block" />
