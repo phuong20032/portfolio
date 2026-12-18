@@ -247,6 +247,14 @@ export const projects: Project[] = [
     stack: ["Go", "Gin", "pgx", "PostgreSQL", "Redis", "Next.js", "TypeScript", "FastAPI", "Python", "Qdrant", "AWS", "Docker"],
     github: "https://github.com/phuong20032/OPSMind",
     featured: true,
+    image: "/images/projects/opsmind-login.webp",
+    gallery: [
+      "/images/projects/opsmind-dashboard.webp",
+      "/images/projects/opsmind-incidents.webp",
+      "/images/projects/opsmind-analytics.webp",
+      "/images/projects/opsmind-knowledge.webp",
+      "/images/projects/opsmind-projects.webp",
+    ],
     problem:
       "SREs investigating incidents context-switch across CloudWatch, deployment history, runbooks, and chat threads. The evidence exists but is scattered — root-cause analysis is slow, repetitive, and depends on whoever happens to know the system best.",
     overview:
@@ -371,7 +379,7 @@ export const projects: Project[] = [
       "Splitting by language ecosystem (Go API / Python AI) is a legitimate service boundary even inside one product.",
       "AI features need evidence modeled in the database first; you can't audit citations that were never stored.",
     ],
-    accent: "#B45309",
+    accent: "#354CCC",
   },
 ];
 
