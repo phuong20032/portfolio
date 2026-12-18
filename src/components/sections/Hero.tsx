@@ -15,7 +15,7 @@ export function Hero() {
       />
 
       {/* Cut-out portrait — absolute, no frame, extends to bottom/right edges */}
-      <Portrait className="absolute bottom-0 right-0 z-[1] hidden h-[92%] w-auto max-w-[36vw] object-contain object-bottom xl:right-8 xl:block" />
+      <Portrait className="absolute bottom-0 right-0 z-[1] hidden h-[94%] w-auto max-w-[36vw] object-contain object-bottom xl:right-8 xl:block" />
 
       {/* Giant typographic headline — reference style */}
       <div className="relative z-[2] mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 pb-10 pt-28">
