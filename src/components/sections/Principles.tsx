@@ -14,8 +14,8 @@ const principles = [
   },
   {
     n: "03",
-    title: "Small diffs, fast feedback",
-    body: "Ship incrementally behind clean interfaces. Small changes are reviewable, revertible, and much less likely to page someone.",
+    title: "Security is a habit, not a phase",
+    body: "Least privilege, managed secrets, and boring access controls. Security bolted on at the end is theater — I build it into the pipeline from day one.",
   },
 ];
 

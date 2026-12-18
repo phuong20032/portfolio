@@ -6,9 +6,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { site } from "@/data/site";
 
 const stats = [
-  { value: "3+", label: "Years building software" },
-  { value: "20+", label: "Projects shipped" },
-  { value: "Full", label: "Stack — frontend to infra" },
+  { value: "2+", label: "Years of professional experience" },
+  { value: "DevOps · SecOps", label: "Engineering focus" },
+  { value: "AWS", label: "Cloud platform" },
 ];
 
 export function AboutTeaser() {
@@ -43,15 +43,18 @@ export function AboutTeaser() {
           <Reveal delay={0.2}>
             <div className="mt-8 max-w-2xl space-y-5 text-base leading-relaxed text-muted">
               <p>
-                I&apos;m a software engineer with experience across the stack — from Postgres
-                schema design to pixel-level frontend polish. I care most about the unglamorous
-                parts: clear trade-off discussions, boring reliable infrastructure, and code the
-                next person can actually modify.
+                I&apos;m a software engineer graduate from FPT University (2026), focused on
+                DevOps and SecOps. I currently work at Luvina Software building large-scale web
+                scraping and booking-automation systems on AWS — Python/FastAPI services on
+                Lambda, Playwright bots on ECS Fargate, Dockerized deploys through CodeBuild,
+                and Next.js portals on top. Before that, I did a Java internship at FPT Software
+                working with Spring Boot.
               </p>
               <p>
-                The problems I enjoy are the ones with real constraints — distributed systems,
-                performance budgets, correctness under concurrency — where the &quot;right&quot;
-                answer is usually a well-reasoned compromise.
+                My direction is making systems not just work, but run well — CI/CD pipelines,
+                infrastructure on AWS, IAM and secrets management, and the security details most
+                people skip. I care about boring reliable infrastructure, clear trade-offs, and
+                code the next person can actually operate.
               </p>
             </div>
           </Reveal>

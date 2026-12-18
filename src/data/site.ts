@@ -2,17 +2,17 @@ export const site = {
   name: "Nguyen Minh Phuong",
   firstName: "Nguyen",
   lastName: "Minh Phuong",
-  role: "Software Engineer",
+  role: "Software Engineer — DevOps & SecOps",
   location: "Hanoi, Vietnam",
   email: "phuongn2804@gmail.com",
-  bio: "I build reliable backend systems and clean frontend interfaces. Currently focused on distributed systems, API design, and the intersection of engineering rigor and product craft.",
+  bio: "Software engineer focused on DevOps and SecOps — building backend services and automation systems on AWS, from Lambda functions and ECS/Fargate workloads to CI/CD pipelines and IAM/security hardening. Currently at Luvina Software.",
   heroLine:
-    "I design and build software systems that are fast, maintainable, and honest about their trade-offs.",
-  interests: ["Distributed systems", "API design", "Type-safe full-stack", "Developer tooling"],
+    "I build and operate backend systems on AWS — Python/FastAPI on Lambda, Playwright bots on ECS Fargate, Next.js portals — with a growing focus on DevOps pipelines and security.",
+  interests: ["DevOps & CI/CD", "Cloud security (SecOps)", "AWS infrastructure", "Automation", "Backend systems"],
   social: {
     github: "https://github.com/phuong20032",
     linkedin: "https://www.linkedin.com/in/phuongnm2804",
-    email: "mailto:hello@example.com",
+    email: "mailto:phuongn2804@gmail.com",
   },
   availability: "Open to new opportunities",
 };

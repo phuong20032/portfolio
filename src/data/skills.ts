@@ -19,7 +19,30 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: "Cloud & DevOps",
-    skills: ["AWS", "Lambda", "ECS/Fargate", "SQS", "Docker", "CI/CD", "GitHub Actions"],
+    skills: [
+      "AWS",
+      "Lambda",
+      "ECS/Fargate",
+      "EC2",
+      "SQS",
+      "Docker",
+      "CI/CD",
+      "GitHub Actions",
+      "CodeBuild",
+      "CloudWatch",
+      "CloudFormation",
+      "Linux",
+    ],
+  },
+  {
+    title: "Security (SecOps)",
+    skills: [
+      "IAM",
+      "Secrets Manager",
+      "Certificate Manager",
+      "Cost Explorer",
+      "Security Fundamentals",
+    ],
   },
   {
     title: "Engineering Practices",
