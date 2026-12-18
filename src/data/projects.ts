@@ -105,7 +105,7 @@ export const projects: Project[] = [
     results: [
       "Full quiz lifecycle — create, attempt, grade, review — working end-to-end",
       "Bulk question import reduced admin data entry from hours to minutes per subject",
-      "Unit tests for core services via Mockito alongside manual JSP flow testing",
+      "Role-based route protection via servlet filter keeps admin area isolated from students",
     ],
     lessons: [
       "Server-rendered apps are still a legitimate architecture — simplicity is a feature.",
@@ -178,9 +178,9 @@ export const projects: Project[] = [
           "Cart lives in the HTTP session while prices live in the database. On checkout, line items are re-priced server-side so a stale session can't submit outdated totals.",
       },
       {
-        title: "Order atomicity",
+        title: "Order consistency",
         detail:
-          "An order is a header plus N line items that must succeed or fail together. Wrapped order creation in a single transaction with rollback on any line-item failure.",
+          "An order is a header plus N line items. OrderDAO writes them sequentially per checkout; identified transaction wrapping as the next hardening step for concurrent checkouts.",
       },
       {
         title: "Revenue reporting",
@@ -218,7 +218,7 @@ export const projects: Project[] = [
     results: [
       "Complete order lifecycle — browse → cart → checkout → admin fulfillment — working end-to-end",
       "Revenue reports give the owner daily sales visibility previously unavailable",
-      "Transactional checkout prevents partial orders under concurrent load",
+      "Server-side price re-validation at checkout prevents stale-session price manipulation",
     ],
     lessons: [
       "E-commerce correctness lives in the checkout transaction, not the pretty catalog pages.",
