@@ -9,6 +9,11 @@ export const projects: Project[] = [
     category: "Web Application",
     year: "2025",
     stack: ["Java", "JSP", "Servlet", "SQL Server", "Apache POI", "Google OAuth", "Mockito"],
+    image: "/images/projects/quiz-practice-home.webp",
+    gallery: [
+      "/images/projects/quiz-practice-dashboard.webp",
+      "/images/projects/quiz-practice-subjects.webp",
+    ],
     github: "https://github.com/phuong20032/Quiz-Practice",
     featured: true,
     problem:
@@ -122,6 +127,11 @@ export const projects: Project[] = [
     category: "E-commerce / Web Application",
     year: "2024",
     stack: ["Java", "JSP", "Servlet", "SQL Server", "JSTL", "Lombok", "JavaMail"],
+    image: "/images/projects/holacafeteria-home.webp",
+    gallery: [
+      "/images/projects/holacafeteria-shop.webp",
+      "/images/projects/holacafeteria-admin.webp",
+    ],
     github: "https://github.com/phuong20032/HolaCafeteria",
     featured: false,
     problem:

@@ -3,7 +3,7 @@ export const site = {
   firstName: "Nguyen",
   lastName: "Minh Phuong",
   role: "Software Engineer",
-  location: "Ho Chi Minh City, Vietnam",
+  location: "Hanoi, Vietnam",
   email: "phuongn2804@gmail.com",
   bio: "I build reliable backend systems and clean frontend interfaces. Currently focused on distributed systems, API design, and the intersection of engineering rigor and product craft.",
   heroLine:

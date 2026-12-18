@@ -6,6 +6,7 @@ export interface Project {
   year: string;
   stack: string[];
   image?: string;
+  gallery?: string[];
   github?: string;
   live?: string;
   featured: boolean;

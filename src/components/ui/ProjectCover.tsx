@@ -20,7 +20,7 @@ export function ProjectCover({
 }) {
   if (image) {
     return (
-      <div className="relative aspect-[21/9] w-full overflow-hidden border border-line">
+      <div className="relative aspect-[21/9] w-full overflow-hidden rounded border border-line">
         <Image
           src={image}
           alt={`${name} — project cover`}
@@ -35,7 +35,7 @@ export function ProjectCover({
 
   return (
     <div
-      className="relative flex aspect-[21/9] w-full items-end overflow-hidden border border-line"
+      className="relative flex aspect-[21/9] w-full items-end overflow-hidden rounded border border-line"
       style={{
         background: `linear-gradient(120deg, ${accent}14 0%, ${accent}05 45%, transparent 100%)`,
       }}

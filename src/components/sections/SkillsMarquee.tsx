@@ -1,16 +1,52 @@
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/ui/Reveal";
-import { SkillTile } from "@/components/ui/SkillTile";
-import { TechIcon } from "@/components/ui/TechIcon";
-import { hasTechIcon } from "@/lib/tech-icons";
+import { SkillCard, SkillMini } from "@/components/ui/SkillCard";
 import { skillCategories } from "@/data/skills";
 
-const withIcons = skillCategories
-  .flatMap((c) => c.skills)
-  .filter((s) => hasTechIcon(s));
+// Short one-line descriptions — Jesse-style expertise cards
+const blurbs: Record<string, string> = {
+  Java: "Object-oriented programming",
+  Python: "Scripting & automation",
+  JavaScript: "Dynamic web scripting",
+  TypeScript: "Typed JavaScript",
+  SQL: "Relational data querying",
+  "Spring Boot": "Enterprise Java framework",
+  FastAPI: "Modern Python API framework",
+  "Node.js": "Server-side JavaScript runtime",
+  "REST APIs": "HTTP service design",
+  "JSP/Servlet": "Java server-rendered pages",
+  GraphQL: "Typed query language for APIs",
+  "Next.js": "React framework & SSR",
+  React: "Component-based UI library",
+  "Ant Design": "Enterprise UI component library",
+  "Tailwind CSS": "Utility-first CSS framework",
+  "JSP/JSTL": "Java template engine",
+  "HTML/CSS": "Semantic markup & styling",
+  MySQL: "Open-source relational database",
+  "SQL Server": "Microsoft relational database",
+  DynamoDB: "Serverless NoSQL database",
+  Redis: "In-memory data store",
+  PostgreSQL: "Advanced open-source SQL database",
+  AWS: "Cloud infrastructure & services",
+  Lambda: "Serverless function compute",
+  "ECS/Fargate": "Container orchestration",
+  SQS: "Managed message queue",
+  Docker: "Containerization platform",
+  "CI/CD": "Automated build & deploy pipelines",
+  "GitHub Actions": "Workflow automation on GitHub",
+  "System Design": "Scalable architecture planning",
+  "Web Scraping": "Automated data extraction",
+  Playwright: "Cross-browser test & automation",
+  "Code Review": "Quality & knowledge sharing",
+  Agile: "Iterative delivery methodology",
+  "Git Flow": "Branching strategy",
+};
+
+const items = skillCategories.flatMap((c) =>
+  c.skills.map((name) => ({ name, description: blurbs[name] ?? c.title })),
+);
 
 export function SkillsMarquee() {
-  const row = [...withIcons, ...withIcons];
 
   return (
     <section
@@ -28,36 +64,38 @@ export function SkillsMarquee() {
         </Reveal>
       </div>
 
-      {/* Infinite logo marquee */}
+      {/* Infinite marquee — Jesse-style expertise cards */}
       <Reveal delay={0.15} className="mt-10 overflow-hidden">
-        <div className="animate-marquee flex w-max items-start gap-10 pr-10 motion-reduce:animate-none">
-          {row.map((skill, i) => (
-            <SkillTile key={`${skill}-${i}`} name={skill} />
+        <div className="animate-marquee flex w-max [animation-duration:80s] motion-reduce:animate-none">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex shrink-0 gap-3 pr-3" aria-hidden={copy === 1}>
+              {items.map((item, i) => (
+                <Reveal
+                  key={`${item.name}-${copy}-${i}`}
+                  delay={Math.min(i, 24) * 0.03}
+                  className="shrink-0"
+                >
+                  <SkillCard name={item.name} description={item.description} />
+                </Reveal>
+              ))}
+            </div>
           ))}
         </div>
       </Reveal>
 
-      <div className="mx-auto mt-16 grid max-w-6xl gap-10 px-6 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Grouped by category */}
+      <div className="mx-auto mt-16 grid max-w-6xl gap-x-10 gap-y-10 px-6 sm:grid-cols-2 lg:grid-cols-3">
         {skillCategories.map((cat) => (
-          <div key={cat.title}>
+          <Reveal key={cat.title}>
             <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-paper/50">
               {cat.title}
             </h3>
-            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-4">
-              {cat.skills.map((s) =>
-                hasTechIcon(s) ? (
-                  <span key={s} className="flex items-center gap-2 text-sm text-paper/70">
-                    <TechIcon name={s} className="size-4" />
-                    {s}
-                  </span>
-                ) : (
-                  <span key={s} className="text-sm text-paper/50">
-                    {s}
-                  </span>
-                ),
-              )}
+            <div className="mt-5 flex flex-wrap gap-2">
+              {cat.skills.map((s) => (
+                <SkillMini key={s} name={s} />
+              ))}
             </div>
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>

@@ -22,7 +22,7 @@ export function ArchitectureDiagram({
               <ChevronDown className="size-5" style={{ color: accent }} />
             </div>
           )}
-          <div className="border border-line bg-paper">
+          <div className="overflow-hidden rounded border border-line bg-paper">
             <div
               className="border-b border-line px-5 py-2.5 font-mono text-xs uppercase tracking-[0.2em] text-paper"
               style={{ backgroundColor: accent }}
@@ -35,7 +35,7 @@ export function ArchitectureDiagram({
                 return (
                   <div
                     key={item}
-                    className="flex items-center gap-2.5 border border-line bg-paper px-3 py-2.5"
+                    className="flex items-center gap-2.5 rounded border border-line bg-paper px-3 py-2.5"
                   >
                     {asset?.kind === "img" ? (
                       // eslint-disable-next-line @next/next/no-img-element

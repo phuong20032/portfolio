@@ -13,7 +13,7 @@ export function ExperienceTeaser() {
     >
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>
-          <SectionLabel index="04">Career</SectionLabel>
+          <SectionLabel index="05">Career</SectionLabel>
           <h2 className="font-display text-3xl font-bold tracking-tight md:text-5xl">
             Experience
           </h2>

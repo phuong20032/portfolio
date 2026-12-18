@@ -34,7 +34,7 @@ export function ContactModal({
       aria-label="Contact information"
     >
       <div
-        className="relative w-full max-w-md border border-line bg-paper p-8 md:p-10"
+        className="relative w-full max-w-md rounded border border-line bg-paper p-8 md:p-10"
         onClick={(e) => e.stopPropagation()}
       >
         <button

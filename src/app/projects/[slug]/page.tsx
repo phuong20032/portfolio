@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -113,6 +114,27 @@ export default async function ProjectPage({
         />
       </Reveal>
 
+      {project.gallery && project.gallery.length > 0 && (
+        <Reveal delay={0.15} className="mt-6">
+          <div className="grid gap-4 sm:grid-cols-2">
+            {project.gallery.map((src) => (
+              <div
+                key={src}
+                className="relative aspect-[16/10] overflow-hidden rounded border border-line"
+              >
+                <Image
+                  src={src}
+                  alt={`${project.name} — screenshot`}
+                  fill
+                  className="object-cover"
+                  sizes="(min-width: 640px) 50vw, 100vw"
+                />
+              </div>
+            ))}
+          </div>
+        </Reveal>
+      )}
+
       <div className="mt-16 grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-8 lg:col-start-1">
           <CaseSection number="01" title="Overview">
@@ -135,7 +157,7 @@ export default async function ProjectPage({
           </CaseSection>
 
           <CaseSection number="04" title="Key features">
-            <div className="grid gap-px border border-line bg-line sm:grid-cols-2">
+            <div className="grid gap-px overflow-hidden rounded border border-line bg-line sm:grid-cols-2">
               {project.features.map((f) => (
                 <div key={f.title} className="bg-paper p-6">
                   <h3 className="font-display text-base font-bold">{f.title}</h3>
@@ -177,7 +199,7 @@ export default async function ProjectPage({
               <p className="text-base leading-relaxed text-muted">{project.database.summary}</p>
               <div className="mt-6 space-y-4">
                 {project.database.entities.map((e) => (
-                  <div key={e.name} className="border border-line">
+                  <div key={e.name} className="overflow-hidden rounded border border-line">
                     <div className="border-b border-line bg-ink/[0.03] px-4 py-2 font-mono text-sm font-semibold">
                       {e.name}
                     </div>
@@ -217,7 +239,7 @@ export default async function ProjectPage({
 
         <aside className="lg:col-span-4">
           <div className="sticky top-28 space-y-8">
-            <div className="border border-line p-6">
+            <div className="rounded border border-line p-6">
               <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
                 Tech stack
               </h2>
@@ -227,7 +249,7 @@ export default async function ProjectPage({
                 ))}
               </div>
             </div>
-            <div className="border border-line p-6">
+            <div className="rounded border border-line p-6">
               <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
                 Links
               </h2>

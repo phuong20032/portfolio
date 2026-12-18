@@ -9,7 +9,7 @@ export function EducationSection() {
     <section id="education" className="scroll-mt-20 border-t border-line py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>
-          <SectionLabel index="05">Education</SectionLabel>
+          <SectionLabel index="04">Education</SectionLabel>
           <h2 className="font-display text-3xl font-bold tracking-tight md:text-5xl">
             Education
           </h2>
