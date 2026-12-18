@@ -39,6 +39,8 @@ import {
   siGithub,
   siJira,
   siExcalidraw,
+  siLinux,
+  siSpringsecurity,
 } from "simple-icons";
 import type { SimpleIcon } from "simple-icons";
 
@@ -85,6 +87,8 @@ const byName: Record<string, SimpleIcon> = {
   "Code Review": siGithub,
   Agile: siJira,
   "Git Flow": siGit,
+  "Security Fundamentals": siSpringsecurity,
+  Linux: siLinux,
 };
 
 export function getTechIcon(name: string): SimpleIcon | null {
@@ -105,6 +109,14 @@ export const customIcons: Record<string, { src: string; color: string }> = {
   Lambda: { src: "/icons/AWSLambda.svg", color: "#ED7100" },
   "ECS/Fargate": { src: "/icons/AWSFargate.svg", color: "#ED7100" },
   SQS: { src: "/icons/AmazonSimpleQueueService.svg", color: "#E7157B" },
+  CodeBuild: { src: "/icons/AWSCodeBuild.svg", color: "#ED7100" },
+  CloudWatch: { src: "/icons/AmazonCloudWatch.svg", color: "#E7157B" },
+  CloudFormation: { src: "/icons/AWSCloudFormation.svg", color: "#8C4FFF" },
+  EC2: { src: "/icons/AmazonEC2.svg", color: "#ED7100" },
+  "Secrets Manager": { src: "/icons/AWSSecretsManager.svg", color: "#E7157B" },
+  "Certificate Manager": { src: "/icons/AWSCertificateManager.svg", color: "#8C4FFF" },
+  "Cost Explorer": { src: "/icons/AWSCostExplorer.svg", color: "#8C4FFF" },
+  IAM: { src: "/icons/aws.svg", color: "#FF9900" },
 };
 
 export type TechIconAsset =

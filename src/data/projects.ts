@@ -8,7 +8,7 @@ export const projects: Project[] = [
       "A full-stack quiz learning platform with subjects, timed quizzes, results tracking, and an admin dashboard.",
     category: "Web Application",
     year: "2025",
-    stack: ["Java", "JSP", "Servlet", "SQL Server", "Apache POI", "Google OAuth", "Mockito"],
+    stack: ["Java", "JSP", "Servlet", "SQL Server", "Apache POI", "Google OAuth"],
     image: "/images/projects/quiz-practice-home.webp",
     gallery: [
       "/images/projects/quiz-practice-dashboard.webp",
@@ -126,7 +126,7 @@ export const projects: Project[] = [
       "An e-commerce web app for a campus cafeteria — online ordering, cart, checkout, and an admin back-office.",
     category: "E-commerce / Web Application",
     year: "2024",
-    stack: ["Java", "JSP", "Servlet", "SQL Server", "JSTL", "Lombok", "JavaMail"],
+    stack: ["Java", "JSP", "Servlet", "SQL Server", "JSTL", "JavaMail"],
     image: "/images/projects/holacafeteria-home.webp",
     gallery: [
       "/images/projects/holacafeteria-shop.webp",
@@ -148,7 +148,7 @@ export const projects: Project[] = [
       {
         title: "Customer shop",
         description:
-          "Product catalog grouped by category with detail pages, cart management, and a checkout flow that writes orders transactionally.",
+          "Product catalog grouped by category with detail pages, cart management, and a checkout flow that persists orders with line items.",
       },
       {
         title: "Order processing",
@@ -177,7 +177,7 @@ export const projects: Project[] = [
       layers: [
         { name: "View", items: ["JSP storefront & admin pages", "JSTL iteration/formatting", "Shared layout fragments"] },
         { name: "Controller", items: ["~25 servlets (shop, cart, checkout, admin CRUD, reports)", "FilterForCURD auth guard"] },
-        { name: "Service / Utils", items: ["MailUtils (JavaMail)", "InOutUtils request helpers", "Lombok-annotated models"] },
+        { name: "Service / Utils", items: ["MailUtils (JavaMail)", "InOutUtils request helpers", "Model DTOs"] },
         { name: "Data", items: ["SQL Server via JDBC", "DAO per aggregate (User, Product, Category, Order)", "Cart kept in session"] },
       ],
     },
