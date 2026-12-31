@@ -381,6 +381,254 @@ export const projects: Project[] = [
     ],
     accent: "#354CCC",
   },
+  {
+    slug: "fitplan",
+    name: "FitPlan — Personalized Workout & Nutrition Coach",
+    tagline:
+      "A mobile-first fitness web app that generates research-based workout plans, tracks every set, and estimates calories from a food photo with AI.",
+    category: "Web Application / Health & Fitness",
+    year: "2026",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "SQLite", "Turso", "Gemini", "Vercel", "Vitest", "Playwright"],
+    live: "https://fitplan.pab.io.vn",
+    featured: true,
+    image: "/images/projects/fitplan-home.webp",
+    gallery: [
+      "/images/projects/fitplan-plan.webp",
+      "/images/projects/fitplan-exercise.webp",
+      "/images/projects/fitplan-library.webp",
+      "/images/projects/fitplan-nutrition.webp",
+      "/images/projects/fitplan-progress.webp",
+    ],
+    problem:
+      "Beginners don't know how to structure a weekly program, how many sets to do, or how to progress — generic templates ignore their goal, equipment, schedule and injuries. Calorie tracking apps are tedious, and personal trainers have no simple way to manage clients' plans remotely.",
+    overview:
+      "FitPlan builds a personalized weekly plan from a short profile (goal, level, home or gym, equipment, available days, priority muscles, injured joints) using ACSM 2026 dosing guidelines. Users log sets as they train and get double-progression load suggestions, track weight and measurements, and log meals by snapping a photo that a vision model turns into calories and macros. Group leaders act as coaches who can view and edit members' plans, progress and nutrition — with the member's consent.",
+    objectives: [
+      "Generate a sensible plan in seconds for any combination of goal, location, equipment and schedule",
+      "Make logging and progression effortless on a phone in the gym",
+      "Turn a meal photo into editable calories and macros without storing the photo",
+      "Let a coach manage several clients' plans from one place",
+    ],
+    features: [
+      {
+        title: "Rule-based plan generator",
+        description:
+          "Six split styles (full body, upper/lower, push-pull-legs, bro split, a women's home plan, blank) with exercise selection by location, equipment, level and injured joints, movement-pattern diversity and weekly rotation.",
+      },
+      {
+        title: "Set logging & autoregulation",
+        description:
+          "Per-set kg × reps logging, double-progression suggestions, e1RM, automatic verdicts (progress / hold / reduce / stalled / pain) and an EWMA weight trend.",
+      },
+      {
+        title: "Week adjustments",
+        description:
+          "Busy today? Move or skip a session, or compress the week to N sessions — without touching the base plan.",
+      },
+      {
+        title: "Photo calorie counting",
+        description:
+          "The image is downscaled in the browser and sent to Gemini (with a model fallback chain); results are editable before saving and photos are never stored.",
+      },
+      {
+        title: "200+ exercise library",
+        description:
+          "Step-by-step instructions, images and curated TikTok tutorials, with auto-generated (Home) / (Women) variants that surface at-home and female-coach videos.",
+      },
+      {
+        title: "Groups & coaching",
+        description:
+          "Invite links and QR codes, a weekly group room with cheers, and consent-based coach access to members' plans, progress and nutrition.",
+      },
+    ],
+    architecture: {
+      summary:
+        "A Next.js App Router monolith: server components and route handlers on Vercel, domain logic isolated in plain TypeScript modules so it can be unit-tested without the framework, and libSQL (Turso in production, a SQLite file locally).",
+      layers: [
+        { name: "UI", items: ["React 19 server/client components", "Tailwind CSS, mobile-first", "Drag-and-drop plan editor (dnd-kit)"] },
+        { name: "API", items: ["Route handlers", "zod request validation", "Same-origin check + rate limiting"] },
+        { name: "Domain", items: ["Plan generator & dosing", "Training analytics (e1RM, progression)", "Coach authorization"] },
+        { name: "Data & services", items: ["Turso / libSQL with versioned migrations", "Gemini vision + chat", "TikTok embed, YouTube fallback"] },
+      ],
+    },
+    challenges: [
+      {
+        title: "Plans that look hand-written",
+        detail:
+          "Early versions repeated the same exercise every day and picked machine exercises for home users. Added a weekly-use penalty, movement-pattern diversity and hard filters by location and equipment, then locked the behavior in with unit tests.",
+      },
+      {
+        title: "Secure auth without a framework",
+        detail:
+          "Built DB-backed sessions with an HMAC-signed cookie, scrypt hashing, a constant-time dummy hash against email enumeration, per-IP and per-email rate limits, CSP headers and a same-origin middleware for mutating requests.",
+      },
+      {
+        title: "Coach access and privacy",
+        detail:
+          "Coaches can edit members' plans, but only for members in a group they manage who haven't revoked consent — enforced in one shared authorization function used by every coach API.",
+      },
+    ],
+    decisions: [
+      {
+        title: "Deterministic planner over an LLM",
+        detail:
+          "Workout programming has to be predictable, explainable and safe for injuries. A rule-based generator is testable and instant; AI is used only where it shines — photo recognition and summarizing progress.",
+      },
+      {
+        title: "libSQL / Turso",
+        detail:
+          "SQLite semantics with a free hosted tier: the same SQL runs on a local file in development and on Turso in production, with versioned migrations recorded in the database.",
+      },
+      {
+        title: "Embed, don't re-host",
+        detail:
+          "Tutorial videos are curated TikTok URLs played through the official embed player, so creators keep their views and no copyrighted media is stored.",
+      },
+    ],
+    database: {
+      summary: "libSQL schema around users, profiles, plans and training logs, managed by numbered migrations.",
+      entities: [
+        { name: "users / sessions", fields: ["id", "email", "password_hash", "session id + expiry"] },
+        { name: "profiles / plans", fields: ["user_id", "goal", "level", "equipment", "plan_json"] },
+        { name: "set_logs / workout_logs", fields: ["user_id", "exercise_id", "date", "weight_kg", "reps"] },
+        { name: "meals / weight_logs", fields: ["user_id", "date", "calories", "protein", "weight_kg"] },
+        { name: "teams / team_members", fields: ["owner_id", "invite_code", "coach consent"] },
+      ],
+    },
+    results: [
+      "Live in production at fitplan.pab.io.vn with a mobile-first UI",
+      "63 unit tests (planner, training, auth, migrations) plus a Playwright end-to-end smoke test",
+      "Lint, type checks and formatting enforced on every change",
+    ],
+    lessons: [
+      "Domain logic kept out of the framework is the easiest code to test and change.",
+      "Most users are on phones — designing for the thumb first changed almost every screen.",
+      "Use AI for perception, rules for decisions that must be explainable.",
+    ],
+    accent: "#30D158",
+  },
+  {
+    slug: "travel-planner",
+    name: "Trip Planner — Multi-tenant Itinerary Platform",
+    tagline:
+      "A SaaS for travel organizers to publish beautiful day-by-day itineraries, dress codes and cost breakdowns, shared with members through access codes.",
+    category: "SaaS / Web Application",
+    year: "2026",
+    stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Drizzle", "Vercel", "zod", "Playwright"],
+    live: "https://travel.pab.io.vn",
+    featured: true,
+    image: "/images/projects/travel-trip.webp",
+    gallery: [
+      "/images/projects/travel-itinerary.webp",
+      "/images/projects/travel-costs.webp",
+      "/images/projects/travel-admin.webp",
+      "/images/projects/travel-gate.webp",
+    ],
+    problem:
+      "Group trips are organized through scattered chat messages and spreadsheets: members keep asking for the schedule, the dress code for each day and how much they owe. Organizers and travel companies have no branded, private place to publish this information.",
+    overview:
+      "Organizers build a trip in an admin editor — days and time slots, places with photos and TikTok videos, a dress code per day with color palettes and outfit images, and an itemized cost breakdown. Members enter a view code to open a polished, mobile-friendly itinerary. The platform later grew into a multi-tenant SaaS where each company gets its own workspace, branding, custom domain, team roles and audit log.",
+    objectives: [
+      "Publish a private itinerary that members can open with a simple code — no account needed",
+      "Give organizers a full editor for schedule, places, dress codes and costs",
+      "Support many companies on one platform with strict data isolation",
+      "Keep the experience fast and beautiful on mobile",
+    ],
+    features: [
+      {
+        title: "Code-gated itineraries",
+        description:
+          "View codes and admin codes stored as HMAC with a server-side pepper, rate-limited attempts and signed session cookies that carry the role.",
+      },
+      {
+        title: "Trail-style day timeline",
+        description:
+          "Chapter per day with morning / afternoon / evening slots; tapping a place opens a popup with photos, a TikTok video and directions.",
+      },
+      {
+        title: "Dress code per day",
+        description:
+          "Color palette swatches, outfit image strips and notes for each day of the trip.",
+      },
+      {
+        title: "Cost breakdown",
+        description: "Itemized costs grouped by category with per-person and group totals, included / excluded items.",
+      },
+      {
+        title: "Admin editor",
+        description:
+          "Six-tab editor (general info & cover, itinerary, dress codes, costs, places, codes) with drag ordering, image uploads and optimistic-concurrency warnings.",
+      },
+      {
+        title: "Multi-tenant workspaces",
+        description:
+          "Organizations with owner / editor roles, branding (logo, colors, cover), custom domains via the Vercel API, upload quotas and an audit log.",
+      },
+    ],
+    architecture: {
+      summary:
+        "A Next.js App Router app on Vercel with Drizzle ORM over Postgres (Neon). Tenant isolation is enforced twice: in application queries and by Postgres row-level security bound to the current organization.",
+      layers: [
+        { name: "UI", items: ["Public itinerary & cost pages", "Admin editor", "Company dashboard & system console"] },
+        { name: "API", items: ["Route handlers + middleware guards", "zod validation, transactional writes", "Version check (409) for concurrent edits"] },
+        { name: "Tenancy & auth", items: ["HMAC access codes + signed cookies", "scrypt user accounts, roles", "Postgres RLS via app.org_id"] },
+        { name: "Data", items: ["Neon Postgres + Drizzle migrations", "Vercel Blob for uploads", "PGlite for local development"] },
+      ],
+    },
+    challenges: [
+      {
+        title: "Migrating a single-trip app to multi-tenant",
+        detail:
+          "Wrote a hand-crafted migration that moved existing data into the first organization and enabled RLS, rehearsed it on a copy of production, backed up, then verified every place link and cross-tenant isolation after running it live.",
+      },
+      {
+        title: "Data isolation you can trust",
+        detail:
+          "Application-level checks are easy to forget, so every tenant query also runs under a Postgres role with row-level security tied to the organization id — a missing filter returns nothing instead of another company's data.",
+      },
+      {
+        title: "Zero-setup local development",
+        detail:
+          "Without a DATABASE_URL the app boots on PGlite (embedded Postgres), migrates and seeds a sample trip automatically, so anyone can run it without Docker or cloud credentials.",
+      },
+    ],
+    decisions: [
+      {
+        title: "Access codes for members, accounts for staff",
+        detail:
+          "Trip members only need to read the plan, so a code is the lowest-friction option; organizers and companies get real accounts with roles and forced password change on first login.",
+      },
+      {
+        title: "Postgres + RLS over separate databases",
+        detail: "One database keeps operations simple, while RLS gives database-level isolation between tenants.",
+      },
+      {
+        title: "Drizzle ORM",
+        detail: "Type-safe SQL that stays close to Postgres features like RLS and transactions, with plain SQL migrations.",
+      },
+    ],
+    database: {
+      summary: "Postgres schema for organizations, users, trips and their content, protected by row-level security.",
+      entities: [
+        { name: "organizations / users", fields: ["id", "slug", "branding", "role", "password_hash"] },
+        { name: "trips", fields: ["id", "organization_id", "view_code_hash", "admin_code_hash", "version"] },
+        { name: "trip_days / trip_items", fields: ["trip_id", "day_index", "time", "place_id"] },
+        { name: "places / uploads", fields: ["organization_id", "images", "tiktok_url", "quota"] },
+        { name: "audit_logs", fields: ["organization_id", "actor", "action", "created_at"] },
+      ],
+    },
+    results: [
+      "Live at travel.pab.io.vn with the first company workspace in production",
+      "Production migration to multi-tenant completed with zero data loss",
+      "35 end-to-end scenarios passing, including cross-tenant isolation checks",
+    ],
+    lessons: [
+      "Rehearse risky migrations on a copy of production and verify with queries, not just a green log.",
+      "Defense in depth for multi-tenancy: app checks and database policies.",
+      "A beautiful mobile reading experience matters more to members than any admin feature.",
+    ],
+    accent: "#F5B700",
+  },
 ];
 
 export function getProject(slug: string) {
